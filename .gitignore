@@ -1,0 +1,5 @@
+# Archivos de configuración
+config/
+__pycache__/
+*.pyc
+.env
