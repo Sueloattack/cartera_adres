@@ -12,6 +12,16 @@ def cached_load_data():
     return load_data()
 
 df_original = cached_load_data()
+
+# --- INICIA LA CORRECCIÓN ---
+# Añade este bloque de código.
+# Forzamos la conversión de la columna a datetime. `errors='coerce'` es clave:
+# si encuentra un valor que no puede convertir (como un texto malformado o un NULL),
+# lo convertirá en 'NaT' (Not a Time), lo cual evita que la app se caiga.
+df_original['FECHA_RAD_CONSOLIDADO'] = pd.to_datetime(df_original['FECHA_RAD_CONSOLIDADO'], errors='coerce')
+# --- FINALIZA LA CORRECCIÓN ---
+
+
 if df_original.empty:
     st.error("No se pudieron cargar los datos.")
     st.stop()
