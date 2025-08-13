@@ -1,4 +1,4 @@
 streamlit
 pandas
-mysql-connector-python
-pyarrow
+mysql-connector-python  # CAMBIO: Esta es la librería correcta para MySQL/MariaDB
+sqlalchemy            # Buena idea tenerla para que Pandas se conecte eficientemente
